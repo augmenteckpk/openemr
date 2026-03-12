@@ -60,6 +60,9 @@ if ($disableTelemetry) {
 if ($_SESSION['testing_mode'] ?? false) {
     $allowRegisterDialog = false;
 }
+
+// Branded build: disable OpenEMR product registration modal
+$allowRegisterDialog = false;
 // If the user is not a super admin, then disable the registration dialog
 if (!AclMain::aclCheckCore('admin', 'super')) {
     $allowRegisterDialog = false;
@@ -296,6 +299,7 @@ $twig = (new TwigContainer(null, $GLOBALS['kernel']))->getTwig();
     </script>
 
     <?php Header::setupHeader(['knockout', 'tabs-theme', 'i18next', 'hotkeys', 'i18formatting']); ?>
+    <link rel="stylesheet" href="<?php echo attr($GLOBALS['webroot'] ?? $webroot ?? ''); ?>/custom/assets/css/branding.css?v=<?php echo attr($GLOBALS['v_js_includes'] ?? '1'); ?>" />
     <script>
         // set up global translations for js
         function setupI18n(lang_id) {

@@ -1,0 +1,243 @@
+/**
+ * Custom branding styles for OpenEMR
+ * Loaded via custom/assets/custom.yaml – overrides default theme with
+ * cohesive colors, rounded corners, and subtle depth.
+ */
+
+/* ------------------------------------------------------------------
+ * Design tokens (change these to match your brand)
+ * ------------------------------------------------------------------ */
+:root {
+  /* Modern blue: deeper, calmer than default bright blue */
+  --brand-primary: #0369a1;
+  --brand-primary-hover: #0284c7;
+  --brand-primary-light: #e0f2fe;
+  --brand-radius: 8px;
+  --brand-radius-sm: 6px;
+  --brand-radius-lg: 12px;
+  --brand-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --brand-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --brand-shadow-dropdown: 0 10px 40px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.08);
+  --brand-border: 1px solid rgba(0, 0, 0, 0.06);
+  --brand-nav-logo-height: 32px;
+  /* System UI font stack: clean and readable on all platforms */
+  --brand-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ------------------------------------------------------------------
+ * Global / body
+ * ------------------------------------------------------------------ */
+.body_top {
+  --oe-body-bg: #f5f7fa;
+}
+body,
+body.body_top {
+  font-family: var(--brand-font-family);
+}
+body.body_top {
+  background-color: var(--oe-body-bg, #f5f7fa);
+}
+
+/* ------------------------------------------------------------------
+ * Top navbar
+ * ------------------------------------------------------------------ */
+#mainBox .navbar.navbar-light.bg-light,
+#mainBox nav.navbar {
+  border-radius: var(--brand-radius);
+  box-shadow: var(--brand-shadow);
+  border: var(--brand-border);
+  margin: 8px 8px 0 8px;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+#mainBox .navbar .navbar-brand img {
+  border-radius: var(--brand-radius-sm);
+  height: var(--brand-nav-logo-height) !important;
+  width: auto;
+  max-height: 40px;
+}
+
+/* Top nav menu: hover background and pointer cursor for ALL menu items */
+/* Plain menu items (no dropdown) and dropdown toggle + submenu items */
+#mainBox .appMenu .menuLabel:hover,
+#mainBox .menuEntries li .menuLabel:hover {
+  background-color: var(--brand-primary) !important;
+  color: #fff !important;
+  cursor: pointer !important;
+}
+#mainBox .menuSection:hover > .menuLabel {
+  background-color: var(--brand-primary-light) !important;
+  color: var(--brand-primary-hover) !important;
+}
+#mainBox .appMenu .menuLabel,
+#mainBox .menuSection .menuLabel,
+#mainBox .menuEntries li .menuLabel {
+  cursor: pointer !important;
+}
+
+/* Nav dropdown: modern elevation shadow */
+#mainBox .menuSection > .menuEntries {
+  box-shadow: var(--brand-shadow-dropdown) !important;
+  border-radius: var(--brand-radius) !important;
+}
+
+/* Main content tabs (Calendar, Message Center, etc.): round upper corners only */
+#mainBox .tabSpan {
+  border-radius: var(--brand-radius) var(--brand-radius) 0 0 !important;
+}
+
+/* ------------------------------------------------------------------
+ * Cards and panels
+ * ------------------------------------------------------------------ */
+.card {
+  border-radius: var(--brand-radius-lg);
+  box-shadow: var(--brand-shadow);
+  border: var(--brand-border);
+}
+.card-header {
+  border-radius: var(--brand-radius-lg) var(--brand-radius-lg) 0 0;
+  border-bottom: var(--brand-border);
+}
+
+/* ------------------------------------------------------------------
+ * Buttons
+ * ------------------------------------------------------------------ */
+.btn {
+  border-radius: var(--brand-radius-sm);
+  font-weight: 500;
+  border: var(--brand-border);
+}
+.btn-primary {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  box-shadow: var(--brand-shadow);
+}
+.btn-primary:hover {
+  background-color: var(--brand-primary-hover);
+  border-color: var(--brand-primary-hover);
+  box-shadow: var(--brand-shadow-md);
+}
+.btn-secondary {
+  border-radius: var(--brand-radius-sm);
+}
+
+/* ------------------------------------------------------------------
+ * Dropdowns (user menu, etc.)
+ * ------------------------------------------------------------------ */
+.dropdown-menu {
+  border-radius: var(--brand-radius);
+  box-shadow: var(--brand-shadow-md);
+  border: var(--brand-border);
+  padding: 0.5rem 0;
+}
+.dropdown-item {
+  border-radius: var(--brand-radius-sm);
+  margin: 0 4px;
+  padding: 0.5rem 0.75rem;
+}
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background-color: var(--brand-primary-light, #e0e7ff);
+}
+.dropdown-divider {
+  margin: 0.5rem 0.75rem;
+}
+
+/* ------------------------------------------------------------------
+ * Form controls
+ * ------------------------------------------------------------------ */
+.form-control,
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+select.form-control,
+textarea.form-control {
+  border-radius: var(--brand-radius-sm);
+  border: var(--brand-border);
+  box-shadow: 0 0 0 1px transparent;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.form-control:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px var(--brand-primary-light);
+  outline: none;
+}
+
+/* ------------------------------------------------------------------
+ * Modals
+ * ------------------------------------------------------------------ */
+.modal-content {
+  border-radius: var(--brand-radius-lg);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  border: var(--brand-border);
+}
+.modal-header {
+  border-radius: var(--brand-radius-lg) var(--brand-radius-lg) 0 0;
+  border-bottom: var(--brand-border);
+}
+.modal-footer {
+  border-top: var(--brand-border);
+  border-radius: 0 0 var(--brand-radius-lg) var(--brand-radius-lg);
+}
+
+/* ------------------------------------------------------------------
+ * Tables and list tables
+ * ------------------------------------------------------------------ */
+.table {
+  border-radius: var(--brand-radius);
+  overflow: hidden;
+}
+.table thead th {
+  border-top: none;
+  font-weight: 600;
+}
+.list-group-item {
+  border-radius: var(--brand-radius-sm) !important;
+  margin-bottom: 2px;
+  border: var(--brand-border);
+}
+
+/* ------------------------------------------------------------------
+ * Tabs and navigation
+ * ------------------------------------------------------------------ */
+.nav-tabs .nav-link {
+  border-radius: var(--brand-radius-sm) var(--brand-radius-sm) 0 0;
+  font-weight: 500;
+}
+.nav-pills .nav-link {
+  border-radius: var(--brand-radius-sm);
+}
+
+/* ------------------------------------------------------------------
+ * Alerts and badges
+ * ------------------------------------------------------------------ */
+.alert {
+  border-radius: var(--brand-radius);
+  border: var(--brand-border);
+}
+.badge {
+  border-radius: var(--brand-radius-sm);
+  font-weight: 500;
+}
+
+/* ------------------------------------------------------------------
+ * Main content / frames area
+ * ------------------------------------------------------------------ */
+.mainFrames,
+#mainFrames_div {
+  padding: 0 8px 8px 8px;
+}
+
+/* ------------------------------------------------------------------
+ * Login page
+ * ------------------------------------------------------------------ */
+body .login-card .card,
+.login-bg .card {
+  border-radius: var(--brand-radius-lg);
+  box-shadow: var(--brand-shadow-md);
+  border: var(--brand-border);
+}

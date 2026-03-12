@@ -257,7 +257,8 @@ if (empty($siteId) || !empty($_GET['site'])) {
                 $globalsBag->set('srcdir', $srcdir);
                 require_once("$srcdir/auth.inc.php");
             }
-            die("Site ID is missing from session data!");
+            // Recover site from request host when session lost site_id (e.g. menu/tab load in iframe).
+            // Validation and session set happen below; auth still enforced by auth.inc.php include.
         }
 
         $tmp = $_SERVER['HTTP_HOST'];
