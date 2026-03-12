@@ -1,0 +1,8 @@
+---
+# Custom assets – loaded after config.yaml by Header::includeAsset
+# See custom.yaml.example for full options.
+assets:
+  branding-overrides:
+    basePath: '%web_root%/custom/assets/'
+    link: css/branding.css
+    autoload: true
