@@ -387,6 +387,12 @@ try {
     die();
 }
 
+// Custom main menu hooks (e.g. hide Modules tab)
+$customMenuHooks = dirname(__DIR__) . '/custom/main_menu_hooks.php';
+if (file_exists($customMenuHooks)) {
+    require_once $customMenuHooks;
+}
+
 // This will open the openemr mysql connection.
 require_once(__DIR__ . "/../library/sql.inc.php");
 $globalsBag->set("adodb", $GLOBALS['adodb'] ?? null);

@@ -1,55 +1,126 @@
 /**
- * Custom branding styles for OpenEMR
- * Loaded via custom/assets/custom.yaml – overrides default theme with
- * cohesive colors, rounded corners, and subtle depth.
+ * Custom branding – aligned with sample.css reference
+ * Loaded via custom/assets/custom.yaml
  */
 
+/* Reference font from sample: Public Sans */
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
 /* ------------------------------------------------------------------
- * Design tokens (change these to match your brand)
+ * Design tokens (from sample.css palette & typography)
  * ------------------------------------------------------------------ */
 :root {
-  /* Modern blue: deeper, calmer than default bright blue */
-  --brand-primary: #0369a1;
-  --brand-primary-hover: #0284c7;
-  --brand-primary-light: #e0f2fe;
-  --brand-radius: 8px;
-  --brand-radius-sm: 6px;
-  --brand-radius-lg: 12px;
-  --brand-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-  --brand-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
-  --brand-shadow-dropdown: 0 10px 40px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.08);
-  --brand-border: 1px solid rgba(0, 0, 0, 0.06);
+  /* Primary – sample purple/violet */
+  --brand-primary: #7367f0;
+  --brand-primary-rgb: 115, 103, 240;
+  --brand-primary-hover: #685dd8;
+  --brand-primary-light: #e9e7fd;
+  --brand-primary-muted: rgba(115, 103, 240, 0.08);
+
+  /* Semantic (sample.css) */
+  --brand-success: #28c76f;
+  --brand-success-hover: #24b364;
+  --brand-success-light: #ddf6e8;
+  --brand-danger: #ff4c51;
+  --brand-danger-hover: #e6454a;
+  --brand-danger-light: #ffe2e3;
+
+  /* Neutrals (sample gray scale) */
+  --brand-black: #2f2b3d;
+  --brand-body-color: #6d6b77;
+  --brand-heading-color: #444050;
+  --brand-gray-200: #e6e6e8;
+  --brand-gray-50: #f3f2f3;
+
+  /* Surfaces */
+  --brand-bg: #f8f7fa;
+  --brand-surface: #fff;
+  --brand-border: 1px solid var(--brand-gray-200);
+  --brand-border-translucent: 1px solid rgba(47, 43, 61, 0.075);
+  --brand-border-focus: 1px solid var(--brand-primary);
+
+  /* Radius – sample scale */
+  --brand-radius: 0.375rem;
+  --brand-radius-sm: 0.25rem;
+  --brand-radius-lg: 0.5rem;
+  --brand-radius-xl: 0.625rem;
+
+  /* Shadows – sample formula rgba(47, 43, 61, …) */
+  --brand-shadow: 0 0.125rem 0.5rem 0 rgba(47, 43, 61, 0.12);
+  --brand-shadow-md: 0 0.1875rem 0.75rem 0 rgba(47, 43, 61, 0.14);
+  --brand-shadow-lg: 0 0.25rem 1.125rem 0 rgba(47, 43, 61, 0.16);
+  --brand-shadow-dropdown: 0 0.25rem 1.125rem 0 rgba(47, 43, 61, 0.16), 0 0.125rem 0.5rem 0 rgba(47, 43, 61, 0.12);
+
+  /* Typography – sample */
+  --brand-font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Oxygen, Ubuntu, sans-serif;
+  --brand-body-font-size: 0.9375rem;
+  --brand-body-line-height: 1.375;
   --brand-nav-logo-height: 32px;
-  /* System UI font stack: clean and readable on all platforms */
-  --brand-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Motion */
+  --brand-transition: 0.15s ease-in-out;
 }
 
 /* ------------------------------------------------------------------
- * Global / body
+ * Base (disabled in calendar – calendar uses body.calsearch_body)
  * ------------------------------------------------------------------ */
-.body_top {
-  --oe-body-bg: #f5f7fa;
+body:not(.calsearch_body) .body_top {
+  --oe-body-bg: var(--brand-bg);
 }
-body,
-body.body_top {
+
+body:not(.calsearch_body),
+body:not(.calsearch_body).body_top {
   font-family: var(--brand-font-family);
+  font-size: var(--brand-body-font-size);
+  font-weight: 400;
+  line-height: var(--brand-body-line-height);
+  color: var(--brand-body-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
-body.body_top {
-  background-color: var(--oe-body-bg, #f5f7fa);
+
+body:not(.calsearch_body).body_top {
+  background-color: var(--oe-body-bg);
+}
+
+/* Headings – sample heading color & weight */
+body:not(.calsearch_body) h1,
+body:not(.calsearch_body) h2,
+body:not(.calsearch_body) h3,
+body:not(.calsearch_body) h4,
+body:not(.calsearch_body) h5,
+body:not(.calsearch_body) h6,
+body:not(.calsearch_body) .h1,
+body:not(.calsearch_body) .h2,
+body:not(.calsearch_body) .h3,
+body:not(.calsearch_body) .h4,
+body:not(.calsearch_body) .h5,
+body:not(.calsearch_body) .h6 {
+  font-family: var(--brand-font-family);
+  font-weight: 500;
+  line-height: 1.37;
+  color: var(--brand-heading-color);
 }
 
 /* ------------------------------------------------------------------
- * Top navbar
+ * Navbar
  * ------------------------------------------------------------------ */
 #mainBox .navbar.navbar-light.bg-light,
 #mainBox nav.navbar {
+  background-color: var(--brand-surface) !important;
   border-radius: var(--brand-radius);
   box-shadow: var(--brand-shadow);
   border: var(--brand-border);
-  margin: 8px 8px 0 8px;
-  padding-left: 1rem;
-  padding-right: 1rem;
+  margin: 10px 10px 0 10px;
+  padding: 0.5rem 1rem;
 }
+#mainBox .appMenu.navbar-nav div{
+  margin-right: 2px;
+}
+#mainBox .menuEntries.dropdown-menu {
+  padding: .5rem;
+}
+
 #mainBox .navbar .navbar-brand img {
   border-radius: var(--brand-radius-sm);
   height: var(--brand-nav-logo-height) !important;
@@ -57,187 +128,699 @@ body.body_top {
   max-height: 40px;
 }
 
-/* Top nav menu: hover background and pointer cursor for ALL menu items */
-/* Plain menu items (no dropdown) and dropdown toggle + submenu items */
-#mainBox .appMenu .menuLabel:hover,
-#mainBox .menuEntries li .menuLabel:hover {
-  background-color: var(--brand-primary) !important;
-  color: #fff !important;
-  cursor: pointer !important;
-}
-#mainBox .menuSection:hover > .menuLabel {
-  background-color: var(--brand-primary-light) !important;
-  color: var(--brand-primary-hover) !important;
-}
 #mainBox .appMenu .menuLabel,
 #mainBox .menuSection .menuLabel,
 #mainBox .menuEntries li .menuLabel {
+  font-weight: 500;
   cursor: pointer !important;
+  transition: background-color var(--brand-transition), color var(--brand-transition);
+  /* text-align: center; */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--brand-radius);
+  padding: 0.5rem 0.75rem;
+}
+#mainBox .menuEntries li .menuLabel {
+  justify-content: flex-start;
+}
+#mainBox .appMenu .menuLabel:hover,
+#mainBox .menuEntries li .menuLabel:hover {
+  background: linear-gradient(270deg, rgba(var(--brand-primary-rgb), 0.7), var(--brand-primary)) !important;
+  box-shadow: 0 0.125rem 0.375rem 0 rgba(var(--brand-primary-rgb), 0.3) !important;
+  color: #fff !important;
+  cursor: pointer !important;
+  border-radius: var(--brand-radius);
 }
 
-/* Nav dropdown: modern elevation shadow */
-#mainBox .menuSection > .menuEntries {
+#mainBox .menuSection:hover > .menuLabel {
+  background: linear-gradient(270deg, rgba(var(--brand-primary-rgb), 0.7), var(--brand-primary)) !important;
+  box-shadow: 0 0.125rem 0.375rem 0 rgba(var(--brand-primary-rgb), 0.3) !important;
+  color: #fff !important;
+  border-radius: var(--brand-radius);
+}
+
+/* Only in top navbar (#mainMenu) – avoids phantom hover/bridge in calendar/tabs area */
+#mainMenu .menuSection > .menuEntries {
   box-shadow: var(--brand-shadow-dropdown) !important;
   border-radius: var(--brand-radius) !important;
+  border: var(--brand-border);
+  /* Transition: fade + slide instead of abrupt show */
+  display: block !important;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  pointer-events: none;
 }
 
-/* Main content tabs (Calendar, Message Center, etc.): round upper corners only */
+/* Invisible bridge above dropdown so hover isn’t lost when moving from label to menu */
+#mainMenu .menuSection > .menuEntries::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 18px;
+}
+
+#mainMenu .menuSection:hover > .menuEntries {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Nested dropdown (e.g. Admin → Coding → sub-menu): bridge on LEFT so hover isn’t lost moving from parent item to sub-menu */
+#mainMenu .menuEntries .menuSection > .menuEntries::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 0;
+  bottom: 0;
+  width: 16px;
+}
+
+/* Down arrow only on top-level nav (Patient, Fees, Modules, etc.) – nowhere else */
+#mainBox .appMenu > div > .menuSection > .menuLabel.dropdown-toggle::after,
+#mainBox .appMenu > div > .menuSection > .menuLabel.oe-dropdown-toggle::after {
+  content: "" !important;
+  display: inline-block;
+  margin-left: 0.4em;
+  vertical-align: middle;
+  width: 0;
+  height: 0;
+  border-left: 0.35em solid transparent;
+  border-right: 0.35em solid transparent;
+  border-top: 0.4em solid currentColor;
+}
+
+/* Nested items (Visits, Records, etc.): no arrow */
+#mainBox .menuEntries .menuSection > .menuLabel::after,
+#mainBox .menuEntries .menuSection > .menuLabel.dropdown-toggle::after,
+#mainBox .menuEntries .menuSection > .menuLabel.oe-dropdown-toggle::after {
+  content: none !important;
+  display: none !important;
+}
+
+#mainMenu .menuSection.dropdown:hover {
+  background-color: transparent !important;
+}
+/* ------------------------------------------------------------------
+ * Content tabs (Calendar, Message Center, etc.) – Vuexy/sample style
+ * ------------------------------------------------------------------ */
+#mainBox .tabControls {
+  gap: 0;
+  padding: 0 12px 0 0;
+  min-height: 2.75rem;
+  align-items: stretch;
+  border-bottom: 1px solid var(--brand-gray-200);
+  background: transparent;
+}
+
+/* Bar line where there are no tabs */
+#mainBox .tabControls .tabsNoHover {
+  border: none !important;
+  border-bottom: 1px solid var(--brand-gray-200) !important;
+  background: transparent !important;
+}
+
 #mainBox .tabSpan {
-  border-radius: var(--brand-radius) var(--brand-radius) 0 0 !important;
+  font-weight: 500;
+  font-family: var(--brand-font-family);
+  font-size: 0.9375rem;
+  color: var(--brand-body-color);
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 0.625rem 1.125rem;
+  margin-bottom: -1px;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+#mainBox .tabSpan:hover {
+  color: var(--brand-primary-hover);
+  background-color: var(--brand-primary-muted);
+}
+
+/* Active tab – primary underline (Vuexy/sample nav-tabs style) */
+#mainBox .tabSpan:not(.tabsNoHover) {
+  color: var(--brand-primary);
+  background-color: transparent;
+  border-bottom: 3px solid var(--brand-primary);
+  background-color: rgba(var(--brand-primary-rgb), 0.1);
+  border-radius: var(--brand-radius) var(--brand-radius) 0 0;
+  box-shadow: none;
+}
+
+#mainBox .tabSpan .tabTitle {
+  color: inherit;
+}
+
+#mainBox .tabSpan .fa {
+  color: inherit;
+  opacity: 0.9;
+}
+
+#mainBox .tabSpan:not(.tabsNoHover) .fa {
+  color: var(--brand-primary);
+  opacity: 1;
+}
+
+#mainBox .tabSpan.tabsNoHover {
+  background: transparent;
+  border-bottom: 3px solid transparent;
+}
+
+#mainBox .tabControls .tabsNoHover.w-1 {
+  background: transparent;
+  border: none;
+}
+
+/* Tab content area – clean surface under tabs */
+#mainBox .mainFrames,
+#mainBox #mainFrames_div {
+  background-color: var(--brand-surface);
+  border: 1px solid var(--brand-gray-200);
+  border-top: none;
+  border-radius: 0 0 var(--brand-radius-lg) var(--brand-radius-lg);
+  box-shadow: var(--brand-shadow);
 }
 
 /* ------------------------------------------------------------------
- * Cards and panels
+ * Cards (disabled in calendar)
  * ------------------------------------------------------------------ */
-.card {
+body:not(.calsearch_body) .card {
   border-radius: var(--brand-radius-lg);
   box-shadow: var(--brand-shadow);
   border: var(--brand-border);
+  background-color: var(--brand-surface);
+  transition: box-shadow var(--brand-transition);
 }
-.card-header {
+
+body:not(.calsearch_body) .card:hover {
+  box-shadow: var(--brand-shadow-md);
+}
+
+body:not(.calsearch_body) .card-header {
   border-radius: var(--brand-radius-lg) var(--brand-radius-lg) 0 0;
   border-bottom: var(--brand-border);
+  font-weight: 500;
+  background-color: var(--brand-gray-50);
 }
 
 /* ------------------------------------------------------------------
- * Buttons
+ * Buttons (disabled in calendar)
  * ------------------------------------------------------------------ */
-.btn {
+body:not(.calsearch_body) .btn {
+  font-family: var(--brand-font-family);
+  font-weight: 500;
+  border-radius: var(--brand-radius-sm);
+  border: var(--brand-border);
+  transition: all var(--brand-transition);
+}
+
+/* Override any .btn black border from reminder_style.css or theme */
+body:not(.calsearch_body) .btn-primary,
+body:not(.calsearch_body) button.btn-primary,
+body:not(.calsearch_body) .btn.btn-primary {
+  background-color: var(--brand-primary);
+  border: 1px solid var(--brand-primary) !important;
+  box-shadow: var(--brand-shadow);
+  color: #fff !important;
+}
+
+body:not(.calsearch_body) .btn-primary:hover,
+body:not(.calsearch_body) button.btn-primary:hover,
+body:not(.calsearch_body) .btn.btn-primary:hover {
+  background-color: var(--brand-primary-hover);
+  border: 1px solid var(--brand-primary-hover) !important;
+  box-shadow: var(--brand-shadow-md);
+  transform: translateY(-1px);
+}
+
+body:not(.calsearch_body) .btn-secondary {
+  border-radius: var(--brand-radius-sm);
+}
+
+/* Add / success buttons */
+body:not(.calsearch_body) .btn-success,
+body:not(.calsearch_body) .btn-add,
+body:not(.calsearch_body) .btn.btn-success,
+body:not(.calsearch_body) button.btn-success,
+body:not(.calsearch_body) button.btn-add,
+body:not(.calsearch_body) a.btn-add {
+  background-color: var(--brand-success);
+  border: 1px solid var(--brand-success) !important;
+  color: #fff !important;
   border-radius: var(--brand-radius-sm);
   font-weight: 500;
-  border: var(--brand-border);
-}
-.btn-primary {
-  background-color: var(--brand-primary);
-  border-color: var(--brand-primary);
   box-shadow: var(--brand-shadow);
+  transition: all var(--brand-transition);
 }
-.btn-primary:hover {
-  background-color: var(--brand-primary-hover);
-  border-color: var(--brand-primary-hover);
+
+body:not(.calsearch_body) .btn-success:hover,
+body:not(.calsearch_body) .btn-add:hover,
+body:not(.calsearch_body) .btn.btn-success:hover,
+body:not(.calsearch_body) button.btn-success:hover,
+body:not(.calsearch_body) button.btn-add:hover,
+body:not(.calsearch_body) a.btn-add:hover {
+  background-color: var(--brand-success-hover);
+  border: 1px solid var(--brand-success-hover) !important;
+  color: #fff !important;
   box-shadow: var(--brand-shadow-md);
+  transform: translateY(-1px);
 }
-.btn-secondary {
+
+/* Delete / danger buttons */
+body:not(.calsearch_body) .btn-danger,
+body:not(.calsearch_body) .btn-delete,
+body:not(.calsearch_body) button.btn-delete,
+body:not(.calsearch_body) a.btn-delete,
+body:not(.calsearch_body) [href*="deleter"],
+body:not(.calsearch_body) [onclick*="delete"] {
+  background-color: var(--brand-danger) !important;
+  border: 1px solid var(--brand-danger) !important;
+  color: #fff !important;
   border-radius: var(--brand-radius-sm);
+  font-weight: 500;
+  box-shadow: var(--brand-shadow);
+  transition: all var(--brand-transition);
+}
+
+body:not(.calsearch_body) .btn-danger:hover,
+body:not(.calsearch_body) .btn-delete:hover,
+body:not(.calsearch_body) button.btn-delete:hover,
+body:not(.calsearch_body) a.btn-delete:hover,
+body:not(.calsearch_body) [href*="deleter"]:hover,
+body:not(.calsearch_body) [onclick*="delete"]:hover {
+  background-color: var(--brand-danger-hover) !important;
+  border: 1px solid var(--brand-danger-hover) !important;
+  color: #fff !important;
+  box-shadow: var(--brand-shadow-md);
+  transform: translateY(-1px);
 }
 
 /* ------------------------------------------------------------------
- * Dropdowns (user menu, etc.)
+ * Dropdowns (disabled in calendar)
  * ------------------------------------------------------------------ */
-.dropdown-menu {
+body:not(.calsearch_body) .dropdown-menu {
   border-radius: var(--brand-radius);
-  box-shadow: var(--brand-shadow-md);
+  box-shadow: var(--brand-shadow-dropdown);
   border: var(--brand-border);
   padding: 0.5rem 0;
 }
-.dropdown-item {
+
+body:not(.calsearch_body) .dropdown-item {
   border-radius: var(--brand-radius-sm);
-  margin: 0 4px;
+  margin: 0 6px;
   padding: 0.5rem 0.75rem;
+  font-weight: 500;
+  transition: background-color var(--brand-transition);
 }
-.dropdown-item:hover,
-.dropdown-item:focus {
-  background-color: var(--brand-primary-light, #e0e7ff);
+
+body:not(.calsearch_body) .dropdown-item:hover,
+body:not(.calsearch_body) .dropdown-item:focus {
+  background-color: var(--brand-primary-light);
+  color: var(--brand-primary-hover);
 }
-.dropdown-divider {
-  margin: 0.5rem 0.75rem;
+
+body:not(.calsearch_body) a {
+  color: var(--brand-primary);
+}
+body:not(.calsearch_body) a:hover {
+  color: var(--brand-primary-hover);
 }
 
 /* ------------------------------------------------------------------
- * Form controls
+ * Form controls (disabled in calendar)
  * ------------------------------------------------------------------ */
-.form-control,
-input[type="text"],
-input[type="password"],
-input[type="email"],
-input[type="number"],
-select.form-control,
-textarea.form-control {
+body:not(.calsearch_body) .form-control,
+body:not(.calsearch_body) input[type="text"],
+body:not(.calsearch_body) input[type="password"],
+body:not(.calsearch_body) input[type="email"],
+body:not(.calsearch_body) input[type="number"],
+body:not(.calsearch_body) select.form-control,
+body:not(.calsearch_body) textarea.form-control {
+  font-family: var(--brand-font-family);
+  font-size: 0.9375rem;
   border-radius: var(--brand-radius-sm);
   border: var(--brand-border);
-  box-shadow: 0 0 0 1px transparent;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color var(--brand-transition), box-shadow var(--brand-transition);
 }
-.form-control:focus,
-input:focus,
-select:focus,
-textarea:focus {
+
+body:not(.calsearch_body) .form-control:focus,
+body:not(.calsearch_body) input:focus,
+body:not(.calsearch_body) select:focus,
+body:not(.calsearch_body) textarea:focus {
   border-color: var(--brand-primary);
-  box-shadow: 0 0 0 3px var(--brand-primary-light);
+  box-shadow: 0 0 0 3px var(--brand-primary-muted);
   outline: none;
 }
 
 /* ------------------------------------------------------------------
- * Modals
+ * Modals (disabled in calendar)
  * ------------------------------------------------------------------ */
-.modal-content {
+body:not(.calsearch_body) .modal-content {
   border-radius: var(--brand-radius-lg);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--brand-shadow-lg);
   border: var(--brand-border);
 }
-.modal-header {
+
+body:not(.calsearch_body) .modal-header {
   border-radius: var(--brand-radius-lg) var(--brand-radius-lg) 0 0;
   border-bottom: var(--brand-border);
+  font-weight: 600;
 }
-.modal-footer {
+
+body:not(.calsearch_body) .modal-footer {
   border-top: var(--brand-border);
   border-radius: 0 0 var(--brand-radius-lg) var(--brand-radius-lg);
 }
 
 /* ------------------------------------------------------------------
- * Tables and list tables
+ * Tables (disabled in calendar)
  * ------------------------------------------------------------------ */
-.table {
+body:not(.calsearch_body) .table {
+  font-family: var(--brand-font-family);
+  font-size: 0.9375rem;
   border-radius: var(--brand-radius);
   overflow: hidden;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: var(--brand-border);
+  box-shadow: var(--brand-shadow);
+  background-color: var(--brand-surface);
 }
-.table thead th {
-  border-top: none;
-  font-weight: 600;
+
+body:not(.calsearch_body) .table thead th {
+  font-weight: 500;
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--brand-body-color);
+  background-color: var(--brand-gray-50);
+  border: none;
+  border-bottom: 2px solid var(--brand-gray-200);
+  padding: 0.75rem 1rem;
+  white-space: nowrap;
 }
-.list-group-item {
+
+body:not(.calsearch_body) .table thead th:first-child {
+  border-radius: var(--brand-radius) 0 0 0;
+}
+
+body:not(.calsearch_body) .table thead th:last-child {
+  border-radius: 0 var(--brand-radius) 0 0;
+}
+
+body:not(.calsearch_body) .table tbody td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--brand-gray-200);
+  color: var(--brand-body-color);
+  vertical-align: middle;
+}
+
+body:not(.calsearch_body) .table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+body:not(.calsearch_body) .table tbody tr:hover td {
+  background-color: var(--brand-gray-50);
+}
+
+body:not(.calsearch_body) .table tbody tr:last-child td:first-child {
+  border-radius: 0 0 0 var(--brand-radius);
+}
+
+body:not(.calsearch_body) .table tbody tr:last-child td:last-child {
+  border-radius: 0 0 var(--brand-radius) 0;
+}
+
+/* Striped rows (Bootstrap .table-striped) */
+body:not(.calsearch_body) .table-striped tbody tr:nth-of-type(odd) td {
+  background-color: var(--brand-gray-50);
+}
+
+body:not(.calsearch_body) .table-striped tbody tr:nth-of-type(odd):hover td {
+  background-color: var(--brand-gray-200);
+}
+
+/* Bordered variant */
+body:not(.calsearch_body) .table-bordered {
+  border: var(--brand-border);
+}
+
+body:not(.calsearch_body) .table-bordered th,
+body:not(.calsearch_body) .table-bordered td {
+  border: 1px solid var(--brand-gray-200);
+}
+
+/* Responsive wrapper */
+body:not(.calsearch_body) .table-responsive {
+  border-radius: var(--brand-radius);
+  box-shadow: var(--brand-shadow);
+  border: var(--brand-border);
+}
+
+body:not(.calsearch_body) .list-group-item {
   border-radius: var(--brand-radius-sm) !important;
   margin-bottom: 2px;
   border: var(--brand-border);
-}
-
-/* ------------------------------------------------------------------
- * Tabs and navigation
- * ------------------------------------------------------------------ */
-.nav-tabs .nav-link {
-  border-radius: var(--brand-radius-sm) var(--brand-radius-sm) 0 0;
   font-weight: 500;
 }
-.nav-pills .nav-link {
-  border-radius: var(--brand-radius-sm);
+
+/* ------------------------------------------------------------------
+ * Tabs & nav (disabled in calendar)
+ * ------------------------------------------------------------------ */
+/* ------------------------------------------------------------------
+ * Bootstrap nav-tabs (Vuexy/sample – underlined active, primary color)
+ * ------------------------------------------------------------------ */
+body:not(.calsearch_body) .nav-tabs {
+  border-bottom: 1px solid var(--brand-gray-200);
+  gap: 0;
+}
+
+body:not(.calsearch_body) .nav-tabs .nav-link {
+  border: none;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 0.625rem 1rem;
+  margin-bottom: -1px;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  color: var(--brand-body-color);
+  background: transparent;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+body:not(.calsearch_body) .nav-tabs .nav-link:hover,
+body:not(.calsearch_body) .nav-tabs .nav-link:focus {
+  color: var(--brand-primary-hover);
+  background-color: var(--brand-primary-muted);
+  border-color: transparent;
+}
+
+body:not(.calsearch_body) .nav-tabs .nav-link.active,
+body:not(.calsearch_body) .nav-tabs .nav-item.show .nav-link {
+  color: var(--brand-primary);
+  background-color: transparent;
+  border-bottom-color: var(--brand-primary);
 }
 
 /* ------------------------------------------------------------------
- * Alerts and badges
+ * Bootstrap nav-pills (Vuexy/sample – filled active state)
  * ------------------------------------------------------------------ */
-.alert {
+body:not(.calsearch_body) .nav-pills .nav-link {
+  border-radius: var(--brand-radius);
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  color: var(--brand-body-color);
+  background: transparent;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+body:not(.calsearch_body) .nav-pills .nav-link:hover {
+  color: var(--brand-primary-hover);
+  background-color: var(--brand-primary-muted);
+}
+
+body:not(.calsearch_body) .nav-pills .nav-link.active,
+body:not(.calsearch_body) .nav-pills .show > .nav-link {
+  color: #fff;
+  background-color: var(--brand-primary);
+}
+
+/* Tab content pane – consistent spacing */
+body:not(.calsearch_body) .tab-content {
+  padding-top: 1rem;
+}
+
+body:not(.calsearch_body) .tab-content > .tab-pane {
+  padding: 0;
+}
+
+body:not(.calsearch_body) .card .tab-content {
+  padding-top: 0;
+}
+
+body:not(.calsearch_body) .card-header-tabs {
+  border-bottom: 1px solid var(--brand-gray-200);
+  margin: 0 calc(-1 * var(--brand-radius-lg)) 0;
+  padding: 0 1rem;
+}
+
+body:not(.calsearch_body) .card-header-tabs .nav-link.active {
+  background-color: var(--brand-surface);
+  border-bottom-color: var(--brand-surface);
+}
+
+/* ------------------------------------------------------------------
+ * Alerts & badges (disabled in calendar)
+ * ------------------------------------------------------------------ */
+body:not(.calsearch_body) .alert {
   border-radius: var(--brand-radius);
   border: var(--brand-border);
+  font-weight: 500;
 }
-.badge {
+
+body:not(.calsearch_body) .badge {
   border-radius: var(--brand-radius-sm);
   font-weight: 500;
 }
 
 /* ------------------------------------------------------------------
- * Main content / frames area
+ * Button groups / segmented buttons (All, Only Active, Only Inactive)
+ * Reference: sample.css .btn-group, --bs-primary
  * ------------------------------------------------------------------ */
-.mainFrames,
-#mainFrames_div {
-  padding: 0 8px 8px 8px;
+/* All buttons: shared design (submit keeps this, no background override) */
+body:not(.calsearch_body) .btn-group .btn,
+body:not(.calsearch_body) .btn-group-vertical .btn {
+  border-color: var(--brand-gray-200);
+  color: var(--brand-body-color);
+  font-weight: 500;
+  transition: background-color var(--brand-transition), color var(--brand-transition), border-color var(--brand-transition);
+}
+body:not(.calsearch_body) .btn-group .btn:not([type="submit"]),
+body:not(.calsearch_body) .btn-group-vertical .btn:not([type="submit"]) {
+  background-color: var(--brand-gray-50);
+}
+
+body:not(.calsearch_body) .btn-group .btn:hover,
+body:not(.calsearch_body) .btn-group-vertical .btn:hover {
+  color: var(--brand-primary-hover);
+  border-color: var(--brand-gray-200);
+}
+body:not(.calsearch_body) .btn-group .btn:not([type="submit"]):hover,
+body:not(.calsearch_body) .btn-group-vertical .btn:not([type="submit"]):hover {
+  background-color: var(--brand-primary-light);
+}
+
+body:not(.calsearch_body) .btn-group .btn-check:checked + .btn,
+body:not(.calsearch_body) .btn-group .btn.active,
+body:not(.calsearch_body) .btn-group-vertical .btn-check:checked + .btn,
+body:not(.calsearch_body) .btn-group-vertical .btn.active {
+  border-color: var(--brand-primary);
+  color: #fff;
+}
+body:not(.calsearch_body) .btn-group .btn-check:checked + .btn:not([type="submit"]),
+body:not(.calsearch_body) .btn-group .btn.active:not([type="submit"]),
+body:not(.calsearch_body) .btn-group-vertical .btn-check:checked + .btn:not([type="submit"]),
+body:not(.calsearch_body) .btn-group-vertical .btn.active:not([type="submit"]) {
+  background-color: var(--brand-primary);
+}
+
+body:not(.calsearch_body) .btn-group .btn-check:checked + .btn:hover,
+body:not(.calsearch_body) .btn-group .btn.active:hover,
+body:not(.calsearch_body) .btn-group-vertical .btn-check:checked + .btn:hover,
+body:not(.calsearch_body) .btn-group-vertical .btn.active:hover {
+  border-color: var(--brand-primary-hover);
+  color: #fff;
+}
+body:not(.calsearch_body) .btn-group .btn-check:checked + .btn:not([type="submit"]):hover,
+body:not(.calsearch_body) .btn-group .btn.active:not([type="submit"]):hover,
+body:not(.calsearch_body) .btn-group-vertical .btn-check:checked + .btn:not([type="submit"]):hover,
+body:not(.calsearch_body) .btn-group-vertical .btn.active:not([type="submit"]):hover {
+  background-color: var(--brand-primary-hover);
+}
+
+/* .btn-save in button groups: always primary background (e.g. submit save) */
+body:not(.calsearch_body) .btn-group .btn-save,
+body:not(.calsearch_body) .btn-group-vertical .btn-save {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #fff;
+}
+body:not(.calsearch_body) .btn-group .btn-save:hover,
+body:not(.calsearch_body) .btn-group-vertical .btn-save:hover {
+  background-color: var(--brand-primary-hover);
+  border-color: var(--brand-primary-hover);
+  color: #fff;
 }
 
 /* ------------------------------------------------------------------
- * Login page
+ * Pagination (Previous, 1, Next) – reference: sample.css .pagination
  * ------------------------------------------------------------------ */
-body .login-card .card,
-.login-bg .card {
+body:not(.calsearch_body) .pagination .page-link {
+  color: var(--brand-heading-color);
+  background-color: var(--brand-gray-50);
+  border: 1px solid var(--brand-gray-200);
+  border-radius: var(--brand-radius);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  transition: background-color var(--brand-transition), color var(--brand-transition), border-color var(--brand-transition);
+}
+
+body:not(.calsearch_body) .pagination .page-link:hover {
+  color: var(--brand-primary-hover);
+  background-color: var(--brand-primary-light);
+  border-color: var(--brand-gray-200);
+}
+
+body:not(.calsearch_body) .pagination .page-link.active,
+body:not(.calsearch_body) .pagination .page-item.active .page-link {
+  color: #fff;
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+}
+
+body:not(.calsearch_body) .pagination .page-link.disabled,
+body:not(.calsearch_body) .pagination .page-item.disabled .page-link {
+  color: var(--brand-body-color);
+  background-color: var(--brand-gray-50);
+  border-color: var(--brand-gray-200);
+  opacity: 0.7;
+}
+
+/* ------------------------------------------------------------------
+ * Checkboxes – checked state uses brand primary (reference: sample.css .form-check-input:checked)
+ * ------------------------------------------------------------------ */
+body:not(.calsearch_body) .form-check-input:checked {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+}
+
+body:not(.calsearch_body) .form-check-input:focus {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 0.2rem var(--brand-primary-muted);
+}
+
+/* ------------------------------------------------------------------
+ * Main content area
+ * ------------------------------------------------------------------ */
+body:not(.calsearch_body) .mainFrames,
+body:not(.calsearch_body) #mainFrames_div {
+  padding: 0 10px 10px 10px;
+}
+
+/* ------------------------------------------------------------------
+ * Login (disabled in calendar)
+ * ------------------------------------------------------------------ */
+body:not(.calsearch_body) .login-card .card,
+body:not(.calsearch_body) .login-bg .card {
   border-radius: var(--brand-radius-lg);
-  box-shadow: var(--brand-shadow-md);
+  box-shadow: var(--brand-shadow-lg);
   border: var(--brand-border);
 }
